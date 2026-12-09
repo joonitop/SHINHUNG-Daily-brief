@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>신흥글로벌 데일리 뉴스</title>
+<style>
+  :root{
+    --bg:#f4f5f7; --card:#ffffff; --text:#1c1f26; --muted:#6b7280;
+    --accent:#2f6fed; --accent-dark:#1d4fbf; --border:#e5e7eb;
+    --up:#e0453f; --down:#2f6fed; --navh:56px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR",sans-serif;
+    font-size:16px; line-height:1.5;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:640px; margin:0 auto; padding:0 16px 32px;}
+  header.top{padding:18px 16px 8px; max-width:640px; margin:0 auto;}
+  h1.title{font-size:22px; margin:0 0 4px; font-weight:800; letter-spacing:-0.3px;}
+  .date-line{color:var(--muted); font-size:14px; margin:0;}
+  nav.tabs{
+    position:sticky; top:0; z-index:100; background:#ffffff;
+    display:flex; width:100%; border-bottom:1px solid var(--border);
+    box-shadow:0 1px 4px rgba(0,0,0,0.06);
+  }
+  nav.tabs a{
+    flex:1; text-align:center; padding:14px 2px; font-size:15px; font-weight:700;
+    color:var(--text); text-decoration:none; white-space:nowrap;
+  }
+  nav.tabs a:active, nav.tabs a:hover{background:#eef2ff; color:var(--accent-dark);}
+  section{scroll-margin-top:var(--navh); padding-top:18px;}
+  h2.sec-title{font-size:18px; margin:0 0 10px; font-weight:800; display:flex; align-items:center; gap:6px;}
+  .card{
+    background:var(--card); border:1px solid var(--border); border-radius:14px;
+    padding:12px 14px; margin-bottom:8px; box-shadow:0 1px 2px rgba(0,0,0,0.03);
+  }
+  .card + .card{margin-top:8px;}
+  .row{display:flex; justify-content:space-between; align-items:center; gap:8px;}
+  .muted{color:var(--muted); font-size:13px;}
+  .small-note{color:var(--muted); font-size:12px; margin-top:4px;}
+  .day-block{margin-bottom:10px;}
+  .day-block:last-child{margin-bottom:0;}
+  .day-title{font-weight:800; font-size:15px; margin-bottom:6px;}
+  .evt-line{padding:8px 0; border-top:1px dashed var(--border); font-size:15px;}
+  .evt-line:first-of-type{border-top:none;}
+  .evt-time{font-weight:700; color:var(--accent-dark); margin-right:6px;}
+  .fx-card .fx-head{display:flex; justify-content:space-between; align-items:baseline;}
+  .fx-name{font-weight:800; font-size:16px;}
+  .fx-value{font-weight:800; font-size:20px;}
+  .fx-change{font-size:13px; font-weight:700; margin-left:6px;}
+  .up{color:var(--up);}
+  .down{color:var(--down);}
+  .chart-wrap{margin-top:6px;}
+  svg.chart{width:100%; height:auto; display:block;}
+  .grid-cards{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
+  .stat-card{background:var(--card); border:1px solid var(--border); border-radius:14px; padding:12px 14px;}
+  .stat-label{font-size:13px; color:var(--muted); font-weight:700; margin-bottom:4px;}
+  .stat-value{font-size:18px; font-weight:800;}
+  .stat-change{font-size:13px; font-weight:700; margin-top:2px;}
+  .stock-card .row{padding:4px 0;}
+  .stock-name{font-weight:800;}
+  .news-company{font-weight:800; font-size:15px; margin-bottom:2px;}
+  .news-date{font-size:12px; color:var(--muted); margin-bottom:6px;}
+  .news-title a{color:var(--accent-dark); font-weight:700; text-decoration:none; font-size:15px;}
+  .news-title a:active, .news-title a:hover{text-decoration:underline;}
+  .news-summary{font-size:14px; margin-top:4px; color:#333;}
+  .headline-item{padding:10px 0; border-top:1px dashed var(--border);}
+  .headline-item:first-child{border-top:none;}
+  footer.bottom{margin-top:24px; padding:16px 4px 8px; color:var(--muted); font-size:12px; border-top:1px solid var(--border);}
+  footer.bottom p{margin:4px 0;}
+
+  .page-tabs{ display:flex; width:100%; background:#ffffff; border-bottom:1px solid var(--border); }
+  .page-tabs a{ flex:1; text-align:center; padding:12px 4px; font-size:14px; font-weight:800; color:var(--muted); text-decoration:none; border-bottom:3px solid transparent; }
+  .page-tabs a.active{ color:var(--accent-dark); border-bottom-color:var(--accent); }
+</style>
+</head>
+<body>
+<div class="page-tabs">
+  <a href="../index.html">오늘의 브리핑</a>
+  <a href="index.html" class="active">지난 브리핑</a>
+</div>
+
+<header class="top">
+  <h1 class="title">신흥글로벌 데일리 뉴스 <span style="font-size:12px;background:#6b7280;color:#fff;border-radius:8px;padding:2px 8px;vertical-align:middle;">지난 브리핑</span></h1>
+    <p style="margin:4px 0 0;"><a href="index.html" style="font-size:14px;color:#1d4fbf;font-weight:700;text-decoration:none;">‹ 목록으로 돌아가기</a></p>
+  <p class="date-line" id="today-date">2026년 12월 9일 (수) · KST 기준</p>
+</header>
+
+<nav class="tabs">
+  <a href="#schedule">일정</a>
+  <a href="#fx">환율</a>
+  <a href="#indicators">경제지표</a>
+  <a href="#stock">주가</a>
+  <a href="#news">뉴스</a>
+</nav>
+
+<div class="wrap">
+    <section id="schedule">
+      <h2 class="sec-title">📅 향후 7일 일정 <span class="muted" style="font-weight:400;font-size:13px;">(SG일정)</span></h2>
+      <div class="card">
+        <div class="day-block"><div class="day-title">12/9 (수)</div><div class="evt-line"><span class="evt-time">08:00-09:00</span>월조회</div><div class="evt-line"><span class="evt-time">09:30-11:30</span>AI 경진대회</div></div>
+        <div class="day-block"><div class="day-title">12/10 (목) ~ 12/11 (금)</div><div class="evt-line"><span class="evt-time">종일</span>계층별 역량교육(사원, 대리)</div></div>
+        <div class="day-block"><div class="day-title">12/10 (목)</div><div class="evt-line"><span class="evt-time">15:00-16:00</span>그룹 CFO회의</div></div>
+        <div class="day-block"><div class="day-title">12/11 (금)</div><div class="evt-line"><span class="evt-time">07:30-11:30</span>경영회의 보고</div></div>
+        <div class="day-block"><div class="day-title">12/12 (토)</div><div class="evt-line"><span class="evt-time">종일</span>SG 목표달성결의대회</div></div>
+        <div class="day-block"><div class="day-title">12/15 (화)</div><div class="evt-line"><span class="evt-time">08:00-10:00</span>해외 경영정보회의</div><div class="evt-line"><span class="evt-time">10:00-11:00</span>그룹 인사위원회</div></div>
+        <div class="day-block"><div class="day-title">12/16 (수)</div><div class="evt-line"><span class="evt-time">10:30-11:30</span>노사협의회</div></div>
+      </div>
+    </section>
+
+    <section id="fx">
+      <h2 class="sec-title">💱 환율</h2>
+    <div class="card fx-card">
+      <div class="fx-head"><span class="fx-name">KRW / USD</span><span><span class="fx-value">1,316.80</span><span class="fx-change up">▲1.60</span></span></div>
+      <div class="chart-wrap" id="chart-usd"></div>
+      <div class="small-note"><b>매매기준율 기준</b> · 12/9 매매기준율(서울외국환중개 시장평균환율 MAR) 1,316.80원 (연합인포맥스 12/8 [외환-마감] 보도). 하나은행 1회차 고시 조회 API는 응답 없음으로 2단계 출처 사용. 등락은 12/8 매매기준율(1,315.20원) 대비</div>
+    </div>
+    <div class="card fx-card">
+      <div class="fx-head"><span class="fx-name">KRW / THB <span class="muted" style="font-weight:400;">(100바트)</span></span><span><span class="fx-value">3,894.0</span><span class="fx-change up">▲10.0</span></span></div>
+      <div class="chart-wrap" id="chart-thb"></div>
+      <div class="small-note"><b>매매기준율 확인 불가로 전일 종가로 대체 표시</b> · 12/8 15:30 서울외국환중개 고시 태국바트 38.94원 ×100 (연합뉴스 외국환시세). 등락은 직전 표시값(3,884.0) 대비</div>
+    </div>
+    <div class="card fx-card">
+      <div class="fx-head"><span class="fx-name">KRW / CNY</span><span><span class="fx-value">197.82</span><span class="fx-change up">▲0.65</span></span></div>
+      <div class="chart-wrap" id="chart-cny"></div>
+      <div class="small-note"><b>매매기준율 확인 불가로 전일 종가로 대체 표시</b> · 12/8 15:30 서울외국환중개 고시 중국위안 197.82원 (연합뉴스 외국환시세, 같은 날 위안-원 직거래 종가 197.83원). 등락은 직전 표시값(197.17원) 대비</div>
+    </div>
+    <div class="card fx-card">
+      <div class="fx-head"><span class="fx-name">USD / THB</span><span><span class="fx-value">33.858</span><span class="fx-change down">▼0.002</span></span></div>
+      <div class="chart-wrap" id="chart-usdthb"></div>
+      <div class="small-note"><b>조회 시점 국제시장 시세 기준</b> · 조회 시점 기준 시세이며 실시간으로 변동됨 (XE 중간시장환율, 12/8 10:51 UTC 기준 33.8578). 등락은 직전 표시값(33.860) 대비</div>
+    </div>
+    <div class="card fx-card">
+      <div class="fx-head"><span class="fx-name">USD / CNY</span><span><span class="fx-value">6.6725</span><span class="fx-change up">▲0.0180</span></span></div>
+      <div class="chart-wrap" id="chart-usdcny"></div>
+      <div class="small-note"><b>조회 시점 국제시장 시세 기준</b> · 조회 시점 기준 시세이며 실시간으로 변동됨 (XE 중간시장환율, 12/8 18:16 UTC 기준 6.6725). 등락은 직전 표시값(6.6545) 대비</div>
+    </div>
+    <div class="small-note">그래프: 6~11월 월말 값 + 현재. 원화 3종 월말은 매매기준율, 달러 대비 2종 월말은 종가 기준</div>
+    </section>
+
+    <section id="indicators">
+      <h2 class="sec-title">📊 경제지표</h2>
+    <div class="card fx-card">
+      <div class="fx-head"><span class="fx-name">SCFI <span class="muted" style="font-weight:400;">상하이컨테이너운임지수</span></span><span><span class="fx-value">3,606.44</span><span class="fx-change up">▲36.91</span></span></div>
+      <div class="chart-wrap" id="chart-scfi"></div>
+      <div class="small-note">상하이발 컨테이너 해상운임을 나타내는 대표 지수 (매주 금요일 발표) · 12/4 발표치(최신, 12/9 재조회 확인), 전주(3,569.54) 대비 ▲36.91p(+1.03%). 다음 발표 12/11(금)</div>
+    </div>
+    <div class="card fx-card">
+      <div class="fx-head"><span class="fx-name">KCCI <span class="muted" style="font-weight:400;">한국컨테이너운임지수</span></span><span><span class="fx-value">4,296</span><span class="fx-change down">▼7</span></span></div>
+      <div class="chart-wrap" id="chart-kcci"></div>
+      <div class="small-note">부산항 출발 컨테이너 운임을 기준으로 산출하는 지수 (매주 월요일 발표) · 12/7 발표치(최신, 12/9 재조회 확인), 전주(4,303) 대비 ▼7p(-0.16%), 북유럽·지중해 항로는 상승 (쉬핑뉴스넷·뉴시스). 다음 발표 12/14(월)</div>
+    </div>
+    <div class="grid-cards">
+      <div class="stat-card"><div class="stat-label">WTI 유가</div><div class="stat-value">$82.03</div><div class="stat-change up">▲0.44 (+0.54%)</div><div class="small-note">12/8(현지) 1월물 정산가 · 전일(12/7) 81.59달러 대비, 3거래일 하락 후 반등 (Schaeffer's Research)</div></div>
+      <div class="stat-card"><div class="stat-label">국제 금 시세</div><div class="stat-value">$3,786.30</div><div class="stat-change up">▲ 소폭 상승</div><div class="small-note">12/8(현지) COMEX 금 선물(12월물) 온스당 정산가 · 전일 대비 소폭 상승(정확한 변동폭 미확인) (Schaeffer's Research)</div></div>
+      <div class="stat-card"><div class="stat-label">미국 기준금리</div><div class="stat-value">3.75~4.00%</div><div class="stat-change">변동 없음</div><div class="small-note">12/9 재확인 · 12/8~9 FOMC 결과는 한국시간 12/10 04시 발표, 시장은 0.25%p 인상(4.00~4.25%)을 예상</div></div>
+      <div class="stat-card"><div class="stat-label">한국 기준금리</div><div class="stat-value">3.25%</div><div class="stat-change">변동 없음</div><div class="small-note">11/26 금통위 3.00%→3.25% 인상 후 유지(12/9 재확인) · 12월 결정회의 없음, 다음 결정 2027년 1월</div></div>
+    </div>
+    </section>
+
+    <section id="stock">
+      <h2 class="sec-title">📈 주가/지수</h2>
+      <div class="card stock-card">
+        <div class="row"><span class="stock-name">KOSPI</span><span><b>5,328.41</b> <span class="fx-change up">▲104.47 (+2.00%)</span></span></div>
+        <div class="row"><span class="stock-name">KOSDAQ</span><span><b>729.53</b> <span class="fx-change up">▲22.26 (+3.15%)</span></span></div>
+        <div class="row"><span class="stock-name">NASDAQ</span><span><b>24,026.11</b> <span class="fx-change up">▲200.07 (+0.84%)</span></span></div>
+        <div class="row"><span class="stock-name">DOW JONES</span><span><b>50,738.80</b> <span class="fx-change up">▲318.19 (+0.63%)</span></span></div>
+        <div class="small-note">국내 지수는 12/8(화) 종가로 전 거래일(12/7: 코스피 5,223.94, 코스닥 707.27) 대비, 미국 지수는 12/8(현지) 종가로 전 거래일(12/7: 나스닥 23,826.04, 다우 50,420.61) 대비입니다.</div>
+      </div>
+    </section>
+
+    <section id="news">
+      <h2 class="sec-title">📰 뉴스</h2>
+      <h3 style="font-size:16px;margin:12px 0 8px;">고객사</h3>
+<div class="card">
+  <div class="news-company">LG (지주회사 ㈜LG)</div>
+  <div class="news-date">2026.12.08 16:05 (KST) · CEO저널</div>
+  <div class="news-title"><a href="https://news.google.com/rss/articles/CBMia0FVX3lxTE5GcVFEamVmOVJJQTR1WjQ0dVlOU1EyUmpwam92T244eFMyTUF1elJseHdOZ2hlV0pLZkplUDFlV3lBU1o3WFdDcFJTYkMzWjNQVU9wQk9IajlXVGlDbEExU2NxVVhDZ1pUX1NJ0gFrQVVfeXFMTkZxUURqZWY5UklBNHVaNDR1WU5TUTJSanBqb3ZPbjh4UzJNQXV6Umx4d05naGVXSktmSmVQMWVXeUFTWjdYV0NwUlNiQzNaM1BVT3BCT0hqOVdUaUNsQTFTY3FVWENnWlRfU0k?oc=5" target="_blank" rel="noopener">구광모 LG 회장, 정도경영TFT 띄운 3주 새 고과 의혹·해킹 잇따라</a></div>
+  <div class="news-summary">구광모 LG 회장이 정도경영TFT를 출범시킨 지 3주 만에 그룹 안팎에서 고과 관련 의혹과 계열사 해킹 사고가 잇따랐다는 내용.</div><div class="small-note">원문 미확인, 제목 기준</div>
+</div>
+<div class="card">
+  <div class="news-company">LG (지주회사 ㈜LG)</div>
+  <div class="news-date">2026.12.08 18:00 (KST) · 투데이코리아</div>
+  <div class="news-title"><a href="https://news.google.com/rss/articles/CBMicEFVX3lxTFBDU0tSc0JyeHRtVDZ6ME1TTE10WWFxY25Pck05QVZ3V0N5R3NsS3RGNXlET0RQSERVb2RnWmRzdTk1S3lwXzJ3OGs4SUF5ZzRyOUxYRTRZWlVLdFRwZnBES2VMLU9QM203eUhoVmNXUy0?oc=5" target="_blank" rel="noopener">[아듀! 2026] ‘원 LG’에 엔비디아 동맹 더했다···AI 밸류체인 구축 본격화</a></div>
+  <div class="news-summary">2026년 결산 기사로, LG그룹이 계열사 역량을 모으는 ‘원 LG’ 전략에 엔비디아와의 동맹을 더해 AI 밸류체인 구축을 본격화했다는 내용.</div><div class="small-note">원문 미확인, 제목 기준</div>
+</div>
+<div class="card">
+  <div class="news-company">LG전자 (가전·전자)</div>
+  <div class="news-date">2026.12.08 12:24 (KST) · 파이낸셜뉴스</div>
+  <div class="news-title"><a href="https://www.fnnews.com/news/202612081209142504" target="_blank" rel="noopener">LG전자 인도법인, 자동차 솔루션 사업 본격 진출… 2028년 안드라프라데시주서 생산·판매 시작</a></div>
+  <div class="news-summary">LG전자 인도법인이 스리시티 공장에 차량용 통신제어장치(TCU) 전용 생산라인을 구축해 2028년부터 생산·판매를 시작한다. 글로벌 완성차 업체 한 곳과 TCU 공급 프로그램을 확보했으나 업체명과 계약 규모는 공개하지 않았으며, 현재 10~11%인 B2B 매출 비중을 3년 내 15% 이상으로 높일 계획이다.</div>
+</div>
+<div class="card">
+  <div class="news-company">LG전자 (가전·전자)</div>
+  <div class="news-date">2026.12.08 17:12 (KST) · 뉴스핌</div>
+  <div class="news-title"><a href="http://www.newspim.com/news/view/20261208001137" target="_blank" rel="noopener">中 BOE, LG전자 TV 사업 인수설 공식 부인…&quot;논의한 적 없다&quot;</a></div>
+  <div class="news-summary">중국 BOE가 LG전자 TV 사업 인수설을 공식 부인했다. 앞서 3일 LG전자가 BOE·하이얼 등과 LCD TV 외주화 등 사업 재편을 논의한다는 보도가 나왔고 LG전자도 매각설을 사실무근이라고 밝혔다. TV를 담당하는 MS사업본부는 3분기 매출 5조215억원, 영업이익 1,467억원으로 흑자 전환했다.</div>
+</div>
+<div class="card">
+  <div class="news-company">LG전자 로봇 사업</div>
+  <div class="news-date">2026.12.08 08:00 (KST) · 자본시장뉴스</div>
+  <div class="news-title"><a href="https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5aY1ZlUkZnQldkTGFPRFNWMExJczJSV1RNXzBJRWdEX3FldDNYZXhKTk9LMVVvZmRTYm1hM3dPR1MtR21KNXJ2aXFjQW1SRFZiTTVYQzVxYVRFazJVLUNaaVRIMGdtR1E?oc=5" target="_blank" rel="noopener">[휴머노이드 사령탑 ②] 송시용…46세 LG전자 전무 승진</a></div>
+  <div class="news-summary">휴머노이드 사업 책임자를 조명하는 시리즈 2편으로, 46세에 LG전자 전무로 승진한 송시용 전무를 다뤘다.</div><div class="small-note">원문 미확인, 제목 기준</div>
+</div>
+<div class="card">
+  <div class="news-company">LG전자 로봇 사업</div>
+  <div class="news-date">2026.12.08 11:18 (KST) · CBC뉴스</div>
+  <div class="news-title"><a href="https://news.google.com/rss/articles/CBMiaEFVX3lxTE9FTlZkU3pBNERxX1RyUmVLOWJZZUdEbjBtaHhlY1VhS1RoeG0yYzRSVXhmZzl1WHVoXzF2bzhrTVNsOFZzWWJ2TDY5MVhrQ3paNUh5dlJzZHNJV0FlQWpjWTlfbmVieGRw?oc=5" target="_blank" rel="noopener">[기업家] LG전자 ⑳ㅣ AI·로봇 기술 혁신 가속…B2B 확대·재무 건전성 강화</a></div>
+  <div class="news-summary">LG전자가 AI·로봇 기술 혁신을 가속하면서 B2B 사업 확대와 재무 건전성 강화를 추진하고 있다는 기업 분석 기사.</div><div class="small-note">원문 미확인, 제목 기준</div>
+</div>
+<div class="card">
+  <div class="news-company">LG에너지솔루션</div>
+  <div class="news-date">2026.12.08 08:44 (KST) · 뉴스핌</div>
+  <div class="news-title"><a href="https://www.newspim.com/news/view/20261208000072" target="_blank" rel="noopener">[모닝 리포트] &quot;LG에너지솔루션, 가동 중단 최악에도 4분기 영업익 3206억원 흑자&quot;</a></div>
+  <div class="news-summary">유안타증권은 미국 ESS 거점 7곳이 32시간 만에 먼저 복구돼 핵심 손실을 막았다며, 남은 8곳이 연말까지 멈추는 최악의 경우에도 4분기 영업이익 3,206억원(영업이익률 3.4%)으로 흑자를 유지할 것으로 추정했다. 사고 전 추정치는 영업이익 7,425억원이었고, 13일 재가동을 가정한 기본 시나리오는 5,870억원이다.</div>
+</div>
+<div class="card">
+  <div class="news-company">LG에너지솔루션</div>
+  <div class="news-date">2026.12.08 08:52 (KST) · 연합뉴스</div>
+  <div class="news-title"><a href="https://www.yna.co.kr/view/AKR20261208030600003" target="_blank" rel="noopener">LG엔솔, 공장 15곳 중 13곳 재가동…이르면 내일 전체 정상화</a></div>
+  <div class="news-summary">사이버 공격으로 전 세계 생산시설 가동을 멈췄던 LG에너지솔루션이 8일 오전 8시 기준 15곳 중 13곳의 생산을 재개했다. 인도네시아 HLI그린파워와 중국 난징 2공장만 남았으며 이르면 9일 오전 전체 정상화가 예상된다. 자체 조사 결과 기술·정보 탈취나 공장 제어권 상실 등 직접 피해는 없었다.</div>
+</div>
+<div class="card">
+  <div class="news-company">남동발전</div>
+  <div class="news-date">2026.12.08 18:39 (KST) · 부산일보</div>
+  <div class="news-title"><a href="https://news.google.com/rss/articles/CBMie0FVX3lxTFA2c29GTGc1WjNndEo2bnVrSm51bDdDYVdfRWhkNXZjU2FFNGhBdDRsV3BTc2JrUW13S2xzc3BVaVRsbmxRX2V0RUZYay1UaHNIdkFrYUlmZUVCNlYwREM5Q1czT3N4VFNIWldRWUlQMHY3SFBEOEhDbWtTaw?oc=5" target="_blank" rel="noopener">남동발전, 지역 적십자 봉사원들과 ‘겨울나기 김장 나눔’ 봉사활동</a></div>
+  <div class="news-summary">남동발전이 지역 적십자 봉사원들과 겨울나기 김장 나눔 봉사활동을 펼쳤다. 같은 사안의 다른 보도 제목에 따르면 김장김치 2,300kg을 진주 취약계층 300세대에 전달했다.</div><div class="small-note">원문 미확인, 제목 기준</div>
+</div>
+<div class="card">
+  <div class="news-company">남동발전</div>
+  <div class="news-date">2026.12.08 12:12 (KST) · 아주경제</div>
+  <div class="news-title"><a href="https://news.google.com/rss/articles/CBMiWkFVX3lxTE5nTUpOVjhhUm9GMno3d2N6bEJjTGtLYlh2dnJ0N0FnM2xjZ3lvWmxQdXlCSkFkem43Y01yV2pQWGRaLWRDOTNSS3VkNDJ5NWJfTmNRRF9pWDVtQdIBWEFVX3lxTE9oZ19hYWIyS0haQlJTSFNXckp1ZElXNnlRb3lWZ1p2TUtXYlpSV2VkSGpRY1ZEc09nQVFmUFlHUFVUaWFSbG5vVTNrM29pNHNxN25yZTJ3Z0I?oc=5" target="_blank" rel="noopener">[남동발전소식] 신입사원 37명 입사...조직문화 혁신도 속도</a></div>
+  <div class="news-summary">남동발전이 하반기 신입사원 37명의 입사식을 열고 조직문화 혁신 활동에도 속도를 내고 있다는 소식.</div><div class="small-note">원문 미확인, 제목 기준</div>
+</div>
+<div class="card">
+  <div class="news-company">남부발전</div>
+  <div class="news-date">2026.12.08 10:24 (KST) · 매일경제</div>
+  <div class="news-title"><a href="https://www.mk.co.kr/news/business/12228597" target="_blank" rel="noopener">“업무 편의성 제고 기대”…남부발전, 전 직원 데이터 활용 플랫폼 ‘다봄’ 개시</a></div>
+  <div class="news-summary">남부발전이 7일부터 AI 기반 데이터 활용 플랫폼 ‘다봄(DaBOM)’ 서비스를 시작했다. 자체 개발한 AI 사원이 발전량·전력거래·연료가격 등 외부 데이터를 자동 수집·가공하고, 직원들은 조회·시각화와 자체 생성형 AI ‘KEMI’ 연계 분석을 할 수 있다.</div>
+</div>
+<div class="card">
+  <div class="news-company">남부발전</div>
+  <div class="news-date">2026.12.08 15:10 (KST) · 파이낸셜뉴스</div>
+  <div class="news-title"><a href="https://www.fnnews.com/news/202612081509291617" target="_blank" rel="noopener">남부발전, 건설 추락사고 예방 공모전 대상…뮤지컬 애니메이션으로 안전수칙 전달</a></div>
+  <div class="news-summary">남부발전이 국토교통부·고용노동부 주최 ‘2026 건설 추락사고 예방 콘텐츠 공모전’에서 대상(고용노동부 장관상)을 받았다. 수상작은 안전경영 슬로건을 뮤지컬 형식 애니메이션으로 만든 ‘막고, 덮고, 세우고, 걸고! 건설안전 기본 지키기’다.</div>
+</div>
+<div class="card">
+  <div class="news-company">중부발전</div>
+  <div class="news-date">2026.12.08 08:42 (KST) · 한스경제</div>
+  <div class="news-title"><a href="https://news.google.com/rss/articles/CBMib0FVX3lxTE1tQVppVTRPSlVpYzlIdThnUTZzOUM3dU5Ud2pEUm1GSC1seWp6N0lxclBVVWlLV1VjZTJUU01XSWJUMkZ5bTJQUEpTWWJjLXdEWVZja0pmMDdrZndmY1JHaUs0MVMzb1B5ZGI0emVnTdIBb0FVX3lxTE1tQVppVTRPSlVpYzlIdThnUTZzOUM3dU5Ud2pEUm1GSC1seWp6N0lxclBVVWlLV1VjZTJUU01XSWJUMkZ5bTJQUEpTWWJjLXdEWVZja0pmMDdrZndmY1JHaUs0MVMzb1B5ZGI0emVnTQ?oc=5" target="_blank" rel="noopener">중부발전, 겨울철 전력수급 대비…전국 7개 사업장 특별점검</a></div>
+  <div class="news-summary">중부발전이 겨울철 전력수급 대책기간을 맞아 전국 7개 사업장을 대상으로 특별점검에 나섰다는 내용.</div><div class="small-note">원문 미확인, 제목 기준</div>
+</div>
+<div class="card">
+  <div class="news-company">중부발전</div>
+  <div class="news-date">2026.12.08 11:59 (KST) · 인사이트N파워</div>
+  <div class="news-title"><a href="https://news.google.com/rss/articles/CBMiZkFVX3lxTE5NYzBEOFh1U20zcGoxbUU0UzhkTHdCUVctb0JVZU5VUUtjWVZtZWFhbjVjNTFlQ0E5c3M1ZTJTcnFiUnF6Vl9fbEpWY2JYTTNONkx3cjZtUm93Rk9XeDVOREtJN3hRZw?oc=5" target="_blank" rel="noopener">중부발전 “잠자던 특허 깨워 中企 판로 넓힌다”</a></div>
+  <div class="news-summary">중부발전이 활용되지 않던 특허를 사업화해 중소기업의 판로 확대를 지원한다는 내용.</div><div class="small-note">원문 미확인, 제목 기준</div>
+</div>
+<div class="card">
+  <div class="news-company">발전5사 공통 (남동·남부·중부)</div>
+  <div class="news-date">2026.12.08 16:21 (KST) · 연합뉴스</div>
+  <div class="news-title"><a href="https://www.yna.co.kr/view/AKR20261208146000054" target="_blank" rel="noopener">나주시의회, 발전5사 통합본사 나주 유치 촉구</a></div>
+  <div class="news-summary">나주시의회가 ‘발전5사 통합본사 나주 설치 촉구 건의안’을 채택했다. 한전·전력거래소·한전KDN·한전KPS 등 에너지 공공기관이 모인 나주가 합리적 입지라는 주장이며, 건의안은 대통령실·국회·기후에너지환경부 등에 보낼 예정이다.</div>
+</div>
+      <h3 style="font-size:16px;margin:12px 0 8px;">관계사</h3>
+      <h3 style="font-size:16px;margin:12px 0 8px;">물류·무역 업계 헤드라인</h3>
+<div class="card">
+  <div class="news-company">업계 헤드라인</div>
+  <div class="news-date">2026.12.08 18:03 (KST) · 뉴스1</div>
+  <div class="news-title"><a href="https://www.news1.kr/local/busan-gyeongnam/6380260" target="_blank" rel="noopener">부산항발 &#x27;컨&#x27; 운임 보합세…북미 오르고 유럽 내려</a></div>
+  <div class="news-summary">한국컨테이너운임지수(KCCI)가 4,296으로 전주 대비 7p(0.16%) 하락하며 보합세를 보였다. 북유럽·지중해 항로 운임은 8주 연속 상승했다.</div>
+</div>
+<div class="card">
+  <div class="news-company">업계 헤드라인</div>
+  <div class="news-date">2026.12.08 10:33 (KST) · 연합뉴스</div>
+  <div class="news-title"><a href="https://www.yna.co.kr/view/AKR20261208057500009" target="_blank" rel="noopener">美, 이란 &#x27;그림자 선단&#x27; 8척 제재 풀어…유조선 재활용 수순</a></div>
+  <div class="news-summary">미국 재무부가 이란산 원유 수송에 동원된 노후 유조선 8척의 제재를 해제했다. 이미 운항 불능인 선박의 해체·재활용 길을 열어주려는 조치로 풀이되며, 미 행정부는 사상 최고 수준인 해상 운임을 낮추기 위해 다른 그림자 선단 선박의 제재 해제도 검토하고 있다.</div>
+</div>
+<div class="card">
+  <div class="news-company">업계 헤드라인</div>
+  <div class="news-date">2026.12.08 15:46 (KST) · 뉴데일리 경제</div>
+  <div class="news-title"><a href="https://news.google.com/rss/articles/CBMigAFBVV95cUxPQnliSmN1Y2wxd19GWWstU3pnWnFhZEFnbUFBc0NYOGhTN0JIT1JRTkttXzU3ZHczZlBBZDlyeGVXejBTaTItV0Iyb3djekFtR2JQN2ltdlB0RTVhUEdXRThsUGNnYkpXMlM2dzAwcXlyWERteFFXeWExQlZpNWtiONIBgAFBVV95cUxPQnliSmN1Y2wxd19GWWstU3pnWnFhZEFnbUFBc0NYOGhTN0JIT1JRTkttXzU3ZHczZlBBZDlyeGVXejBTaTItV0Iyb3djekFtR2JQN2ltdlB0RTVhUEdXRThsUGNnYkpXMlM2dzAwcXlyWERteFFXeWExQlZpNWtiOA?oc=5" target="_blank" rel="noopener">수에즈 열렸지만 운임은 고공행진 … HMM, 실적 호조 이어간다</a></div>
+  <div class="news-summary">수에즈 운하 항로가 다시 열렸지만 해상 운임이 높은 수준을 유지하면서 HMM의 실적 호조가 이어질 것이라는 내용.</div><div class="small-note">원문 미확인, 제목 기준</div>
+</div>
+<div class="card">
+  <div class="news-company">업계 헤드라인</div>
+  <div class="news-date">2026.12.08 07:37 (KST) · 뉴스투데이</div>
+  <div class="news-title"><a href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE5oekRaWFd0ckszNVZMOUFqRUZMT3NQSEtmY25sdWpGQ2psTmFkNlpjZFFpNGJVeDRPeFVNWWRoUTlaSVAtUkNVMWpIczlsck9ka0w4MHhsVm50V1U?oc=5" target="_blank" rel="noopener">벌크선 운임 2주 새 14% 상승…팬오션 실적 호조 이어가나</a></div>
+  <div class="news-summary">벌크선 운임이 2주 새 14% 오르면서 팬오션의 실적 호조가 이어질지 주목된다는 내용.</div><div class="small-note">원문 미확인, 제목 기준</div>
+</div>
+<div class="card">
+  <div class="news-company">업계 헤드라인</div>
+  <div class="news-date">2026.12.08 09:19 (KST) · 해사신문</div>
+  <div class="news-title"><a href="https://news.google.com/rss/articles/CBMia0FVX3lxTE5tcnNaODlZd0Z2d3o2Mko2MlB0TGFic2txQVpuT0RoaFk2RHRBVVZEMHZveFg5b0xpMEVIei1YS0g3bVNXQUZWanFhZGg3VDFTTllHWFhvU09LcU9xbDBfLXRkWjBrSXZHNHBZ?oc=5" target="_blank" rel="noopener">해운·항만 17개 학회, 한나라호서 국제학술대회…북극항로·에너지 전환 대응 논의</a></div>
+  <div class="news-summary">해운·항만 분야 17개 학회가 실습선 한나라호에서 공동 국제학술대회를 열고 북극항로와 에너지 전환 대응 방안을 논의했다.</div><div class="small-note">원문 미확인, 제목 기준</div>
+</div>
+    </section>
+
+    <footer class="bottom">
+      <p>마지막 업데이트: 2026-12-09 06:56 (KST)</p>
+      <p>환율·주가·경제지표·해운운임지수 등은 검색 시점 기준 데이터로, 실시간 시세와 차이가 있을 수 있습니다. KRW/USD는 12/9 매매기준율이며, KRW/THB·KRW/CNY는 매매기준율을 확인하지 못해 12/8 15:30 고시값으로 대체 표시했습니다. 달러 대비 2종은 조회 시점 국제시장 시세입니다. 주가지수는 직전 영업일 종가 기준입니다. 뉴스는 항목별 직전 수집 시각(12/8 06:50 KST) 이후 발행 기사 중에서 골랐습니다.</p>
+    </footer>
+</div>
+
+<script>
+(function(){
+  function renderChart(elId, labels, values, opts){
+    opts = opts || {};
+    var el = document.getElementById(elId);
+    if(!el) return;
+    var w = 300, h = 120, padL = 36, padR = 10, padT = 14, padB = 20;
+    var innerW = w - padL - padR, innerH = h - padT - padB;
+    var min = Math.min.apply(null, values), max = Math.max.apply(null, values);
+    if(min === max){ min -= 1; max += 1; }
+    var range = max - min;
+    var n = values.length;
+    var pts = values.map(function(v, i){
+      var x = padL + (innerW * i / (n - 1));
+      var y = padT + innerH - ((v - min) / range) * innerH;
+      return [x, y];
+    });
+    var pathD = pts.map(function(p, i){ return (i===0?'M':'L') + p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ');
+    var fmt = opts.fmt || function(v){ return v.toFixed(2); };
+    var svg = '<svg class="chart" viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="xMidYMid meet">';
+    svg += '<path d="' + pathD + '" fill="none" stroke="#2f6fed" stroke-width="2"/>';
+    pts.forEach(function(p, i){
+      svg += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="2.6" fill="' + (i === n-1 ? '#e0453f' : '#2f6fed') + '"/>';
+      var labY = p[1] - 7;
+      if(labY < 9) labY = p[1] + 13;
+      svg += '<text x="' + p[0].toFixed(1) + '" y="' + labY.toFixed(1) + '" font-size="9" text-anchor="middle" fill="#333">' + fmt(values[i]) + '</text>';
+      svg += '<text x="' + p[0].toFixed(1) + '" y="' + (h - 4) + '" font-size="9" text-anchor="middle" fill="#8a8f98">' + labels[i] + '</text>';
+    });
+    svg += '</svg>';
+    el.innerHTML = svg;
+  }
+
+  renderChart('chart-usd', ["6월", "7월", "8월", "9월", "10월", "11월", "현재"], [1541.5, 1437.1, 1372.5, 1352.8, 1334.3, 1341.1, 1316.8], {fmt:function(v){return v.toFixed(0);}});
+  renderChart('chart-cny', ["6월", "7월", "8월", "9월", "10월", "11월", "현재"], [226.97, 213.37, 204.18, 201.74, 200.51, 201.24, 197.82], {fmt:function(v){return v.toFixed(1);}});
+  renderChart('chart-thb', ["6월", "7월", "8월", "9월", "10월", "11월", "현재"], [4634.0, 4331.1, 4244.3, 4031.2, 3959.0, 3954.0, 3894.0], {fmt:function(v){return v.toFixed(0);}});
+  renderChart('chart-usdthb', ["6월", "7월", "8월", "9월", "10월", "11월", "현재"], [33.265, 33.467, 33.158, 33.59, 33.75, 33.887, 33.8578], {fmt:function(v){return v.toFixed(2);}});
+  renderChart('chart-usdcny', ["6월", "7월", "8월", "9월", "10월", "11월", "현재"], [6.7916, 6.7551, 6.7267, 6.715, 6.663, 6.6552, 6.6725], {fmt:function(v){return v.toFixed(2);}});
+  renderChart('chart-scfi', ["6월", "7월", "8월", "9월", "10월", "11월", "현재"], [3239.64, 3062.95, 3509.53, 3662.3, 3687.35, 3569.54, 3606.44], {fmt:function(v){return v.toFixed(0);}});
+  renderChart('chart-kcci', ["6월", "7월", "8월", "9월", "10월", "11월", "현재"], [3920, 4123, 4591, 4678, 4666, 4303, 4296], {fmt:function(v){return v.toFixed(0);}});
+})();
+</script>
+</body>
+</html>
